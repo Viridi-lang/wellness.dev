@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wellness.dev – Copywriting for health and wellness.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ─────────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────────── */
+    :root {
+      --sand:      #F7F3EC;
+      --parchment: #EDE6D8;
+      --stone:     #C8BAA8;
+      --moss:      #7A8C6E;
+      --bark:      #4A3F35;
+      --dusk:      #2C2520;
+      --blush:     #D4A898;
+      --sage-light:#EEF2EA;
+      --muted:     #8C7F74;
+
+      --ff-display: 'Cormorant Garamond', serif;
+      --ff-body:    'Jost', sans-serif;
+      --ease:       cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--sand);
+      color: var(--dusk);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--stone); color: var(--dusk); }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* ─────────────────────────────────────────────
+       GRAIN OVERLAY (texture)
+    ───────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ─────────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────────── */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+    .wrap--narrow { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+
+    section { padding: 5rem 0; }
+
+    /* ─────────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(247, 243, 236, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--parchment);
+      transition: box-shadow .3s var(--ease);
+    }
+    header.scrolled { box-shadow: 0 2px 24px rgba(74,63,53,.06); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--bark);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--bark); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--bark);
+      transition: all .3s;
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────── */
+    .hero {
+      padding: 7rem 0 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text { animation: fadeUp .9s var(--ease) both; }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--bark);
+      margin-bottom: 0.5rem;
+    }
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .hero-body {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 1.75rem 0 2.5rem;
+      max-width: 440px;
+      line-height: 1.85;
+    }
+
+    .btn-soft {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--stone);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bark);
+      transition: all .3s var(--ease);
+    }
+    .btn-soft:hover {
+      background: var(--bark);
+      border-color: var(--bark);
+      color: var(--sand);
+    }
+
+    .hero-image {
+      border-radius: 2px 60px 2px 60px;
+      overflow: hidden;
+      height: 520px;
+      animation: fadeUp .9s .2s var(--ease) both;
+      position: relative;
+    }
+    .hero-image img { height: 100%; object-position: center top; }
+    /* fallback */
+    .hero-image-placeholder {
+      height: 100%;
+      background: linear-gradient(160deg, var(--parchment) 0%, var(--stone) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--bark);
+      opacity: .5;
+    }
+
+    /* ─────────────────────────────────────────────
+       TAGLINE BANNER
+    ───────────────────────────────────────────── */
+    .tagline-bar {
+      background: var(--parchment);
+      padding: 3.5rem 0;
+      text-align: center;
+      border-top: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
+    }
+    .tagline-bar h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      color: var(--bark);
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+    .tagline-bar p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ─────────────────────────────────────────────
+       PILLARS GRID
+    ───────────────────────────────────────────── */
+    .pillars { background: var(--sage-light); }
+
+    .pillars-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .pillars-header h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: var(--bark);
+      font-style: italic;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .pillar-card {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      border: 1px solid transparent;
+      transition: border-color .3s, transform .3s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blush), var(--moss));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .pillar-card:hover { border-color: var(--stone); transform: translateY(-4px); }
+    .pillar-card:hover::before { opacity: 1; }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.1rem;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--bark);
+      margin-bottom: 0.6rem;
+    }
+    .pillar-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────────
+       HEALING RESOURCES
+    ───────────────────────────────────────────── */
+    .resources { background: var(--sand); }
+
+    .resources-header { margin-bottom: 3rem; }
+    .resources-header h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bark);
+      margin-bottom: 0.75rem;
+    }
+    .resources-header p { color: var(--muted); max-width: 560px; }
+
+    .resource-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--parchment);
+    }
+    .resource-item:last-child { border-bottom: none; }
+    .resource-item.reverse { direction: rtl; }
+    .resource-item.reverse > * { direction: ltr; }
+
+    .resource-image {
+      border-radius: 4px 40px 4px 40px;
+      overflow: hidden;
+      height: 320px;
+    }
+    .resource-image img { height: 100%; }
+    .resource-image-ph {
+      height: 100%;
+      background: linear-gradient(135deg, var(--parchment), var(--stone));
+    }
+
+    .resource-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1rem;
+    }
+    .resource-text h3 {
+      font-family: var(--ff-display);
+      font-size: 1.75rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bark);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .resource-text p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+
+    /* ─────────────────────────────────────────────
+       PULL QUOTE
+    ───────────────────────────────────────────── */
+    .quote-section {
+      background: var(--bark);
+      padding: 5rem 0;
+      text-align: center;
+    }
+    .quote-section blockquote {
+      font-family: var(--ff-display);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--sand);
+      max-width: 640px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.5;
+      position: relative;
+    }
+    .quote-section blockquote::before {
+      content: '\201C';
+      font-size: 5rem;
+      position: absolute;
+      top: -1.5rem;
+      left: -2rem;
+      color: var(--blush);
+      opacity: 0.3;
+      font-style: normal;
+    }
+    .quote-section cite {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ─────────────────────────────────────────────
+       BLOG LIST
+    ───────────────────────────────────────────── */
+    .blog { background: var(--parchment); }
+
+    .blog-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .blog-header h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bark);
+    }
+
+    .blog-list { max-width: 680px; margin: 0 auto; }
+
+    .blog-item {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--stone);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: padding-left .3s var(--ease);
+    }
+    .blog-item:first-child { border-top: 1px solid var(--stone); }
+    .blog-item:hover { padding-left: 1rem; }
+
+    .blog-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.73rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .blog-item-meta .sep { color: var(--stone); }
+
+    .blog-item h3 {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--bark);
+      line-height: 1.3;
+      transition: color .25s;
+    }
+    .blog-item:hover h3 { color: var(--moss); }
+
+    .blog-item-arrow {
+      font-size: 0.8rem;
+      color: var(--blush);
+      margin-top: 0.25rem;
+      opacity: 0;
+      transition: opacity .3s, transform .3s;
+    }
+    .blog-item:hover .blog-item-arrow { opacity: 1; transform: translateX(4px); }
+
+    /* ─────────────────────────────────────────────
+       NEWSLETTER
+    ───────────────────────────────────────────── */
+    .newsletter {
+      background: var(--sand);
+      text-align: center;
+      padding: 6rem 0;
+    }
+    .newsletter h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bark);
+      margin-bottom: 0.75rem;
+    }
+    .newsletter p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      padding: 0.8rem 1.5rem;
+      border: 1px solid var(--stone);
+      border-radius: 100px;
+      background: transparent;
+      font-family: var(--ff-body);
+      font-size: 0.875rem;
+      color: var(--dusk);
+      width: 280px;
+      outline: none;
+      transition: border-color .25s;
+    }
+    .newsletter-form input:focus { border-color: var(--bark); }
+    .newsletter-form input::placeholder { color: var(--stone); }
+    .newsletter-form button {
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      border: none;
+      background: var(--moss);
+      color: var(--sand);
+      font-family: var(--ff-body);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background .25s, transform .2s;
+    }
+    .newsletter-form button:hover { background: var(--bark); transform: translateY(-2px); }
+
+    .newsletter-sub {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--stone);
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    footer {
+      background: var(--dusk);
+      color: rgba(247,243,236,.5);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo { color: rgba(247,243,236,.9); margin-bottom: 0.75rem; }
+    .footer-brand p { font-size: 0.82rem; max-width: 260px; line-height: 1.7; }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .footer-social a {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,243,236,.4);
+      border-bottom: 1px solid transparent;
+      transition: color .25s, border-color .25s;
+    }
+    .footer-social a:hover { color: var(--blush); border-color: var(--blush); }
+
+    .footer-nav h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(247,243,236,.35);
+      margin-bottom: 1.25rem;
+    }
+    .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-nav ul a {
+      font-size: 0.85rem;
+      color: rgba(247,243,236,.55);
+      transition: color .25s;
+    }
+    .footer-nav ul a:hover { color: rgba(247,243,236,.9); }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(247,243,236,.06);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    /* ─────────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 5rem 0 3rem; }
+      .hero-image { height: 340px; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .resource-item { grid-template-columns: 1fr; }
+      .resource-item.reverse { direction: ltr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: rgba(247,243,236,.97);
+        backdrop-filter: blur(16px);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--parchment);
+      }
+      .nav-toggle { display: flex; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+      .hero-title { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       HEADER
+  ══════════════════════════════════ -->
+  <header id="site-header">
+    <nav class="wrap">
+      <a href="/" class="logo">Wellness.dev</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Copywriting Services</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ══════════════════════════════════
+       HERO
+  ══════════════════════════════════ -->
+  <section class="hero wrap" id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">A commitment to love and light</p>
+      <h1 class="hero-title">
+        This is Where<br>
+        <em>We Begin</em>
+      </h1>
+      <p class="hero-body">
+        This space is for the soft rebuild. For quiet healing, nervous system care, ancestral remembering, and slow joy. I write to share what's helped me feel more at home in my body, in my mind, and in the world. Whether it's herbal rituals, reflections on survival mode, or everyday moments of tenderness — you're welcome here.
+      </p>
+      <a href="#about" class="btn-soft">About me</a>
+    </div>
+
+    <div class="hero-image">
+      <!-- If you have the banner photo, use:
+           <img src="img_8449-edited.jpeg" alt="Lina" />
+           Otherwise this placeholder renders: -->
+      <img
+        src="https://wellnessdevstudio.wordpress.com/wp-content/uploads/2025/06/img_8449-edited.jpeg"
+        alt="Lina — Wellness.dev"
+        onerror="this.parentNode.innerHTML='<div class=\'hero-image-placeholder\'>your photo here</div>'"
+      />
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       TAGLINE
+  ══════════════════════════════════ -->
+  <div class="tagline-bar reveal">
+    <div class="wrap--narrow">
+      <h2>A passion for medicine of the body and soul.</h2>
+      <p>I write to reach the hearts of people and share knowledge that nourishes them.</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       PILLARS
+  ══════════════════════════════════ -->
+  <section class="pillars" id="about">
+    <div class="wrap">
+      <div class="pillars-header reveal">
+        <h2>Where I write from</h2>
+      </div>
+
+      <div class="pillars-grid">
+
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">🌿</div>
+          <h3>Nervous System Regulation</h3>
+          <p>Gentle practices like grounding, breathwork, and soft movement that help my body remember it's safe to slow down.</p>
+        </div>
+
+        <div class="pillar-card reveal" style="transition-delay:.1s">
+          <div class="pillar-icon">🍽</div>
+          <h3>Food & Body Connection</h3>
+          <p>Exploring what it means to eat with presence, honor fullness, and rebuild trust with my body after years of survival mode.</p>
+        </div>
+
+        <div class="pillar-card reveal" style="transition-delay:.2s">
+          <div class="pillar-icon">☀️</div>
+          <h3>Mindful Living</h3>
+          <p>Tiny rituals, slow mornings, and the small choices I make every day to return to myself with compassion.</p>
+        </div>
+
+        <div class="pillar-card reveal" style="transition-delay:.05s">
+          <div class="pillar-icon">🕯️</div>
+          <h3>Grief and Inner Child Work</h3>
+          <p>Making space for the messy parts of healing — tending to old wounds, unmet needs, and younger versions of me with softness.</p>
+        </div>
+
+        <div class="pillar-card reveal" style="transition-delay:.15s">
+          <div class="pillar-icon">🌸</div>
+          <h3>Plant Allies & Remedies</h3>
+          <p>Herbal teas, tinctures, and kitchen remedies that support both the emotional and physical body. Rooted in care, not quick fixes.</p>
+        </div>
+
+        <div class="pillar-card reveal" style="transition-delay:.25s">
+          <div class="pillar-icon">📓</div>
+          <h3>Journaling & Reflection</h3>
+          <p>Prompts and writing practices I use to get honest, grieve safely, and find clarity in the noise.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       HEALING RESOURCES
+  ══════════════════════════════════ -->
+  <section class="resources" id="services">
+    <div class="wrap">
+      <div class="resources-header reveal">
+        <h2>Start Your Healing Here</h2>
+        <p>If you're not sure where to begin, that's okay. This space is here to meet you gently — whether you're navigating burnout, rebuilding routines, or just craving softness.</p>
+      </div>
+
+      <!-- Resource 1 -->
+      <div class="resource-item reveal">
+        <div class="resource-image">
+          <img
+            src="https://wellnessdevstudio.wordpress.com/wp-content/uploads/2025/09/pexels-gabby-k-20419179.jpg"
+            alt="Nervous system care"
+            onerror="this.parentNode.innerHTML='<div class=\'resource-image-ph\'></div>'"
+          />
+        </div>
+        <div class="resource-text">
+          <p class="resource-label">Nervous System Soothers</p>
+          <h3>Simple practices that help your body remember safety</h3>
+          <p>Breathwork, grounding rituals, and rest that doesn't need to be earned. These are the things I return to when my body forgets it's no longer in danger.</p>
+        </div>
+      </div>
+
+      <!-- Resource 2 -->
+      <div class="resource-item reverse reveal">
+        <div class="resource-image">
+          <img
+            src="https://wellnessdevstudio.wordpress.com/wp-content/uploads/2025/09/pexels-marta-wave-6453445-1.jpg"
+            alt="Movement as medicine"
+            onerror="this.parentNode.innerHTML='<div class=\'resource-image-ph\'></div>'"
+          />
+        </div>
+        <div class="resource-text">
+          <p class="resource-label">Movement as Medicine</p>
+          <h3>Reconnecting with your body — without pressure, goals, or shame</h3>
+          <p>How gentle movement helped me come home to myself. No performance, no metrics. Just presence and permission.</p>
+        </div>
+      </div>
+
+      <!-- Resource 3 -->
+      <div class="resource-item reveal">
+        <div class="resource-image">
+          <img
+            src="https://wellnessdevstudio.wordpress.com/wp-content/uploads/2025/09/pexels-thought-catalog-317580-904616.jpg"
+            alt="Herbal teas"
+            onerror="this.parentNode.innerHTML='<div class=\'resource-image-ph\'></div>'"
+          />
+        </div>
+        <div class="resource-text">
+          <p class="resource-label">Herbal Support & Teas</p>
+          <h3>My favorite herbal blends for anxiety, sleep, and focus</h3>
+          <p>Made with care, not perfection. Plant medicine has been part of my healing in the quietest, most nourishing ways.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       QUOTE
+  ══════════════════════════════════ -->
+  <div class="quote-section reveal">
+    <div class="wrap--narrow">
+      <blockquote>"Whatever the ways of the world, what fruit do you bring?"</blockquote>
+      <cite>— Rumi</cite>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       BLOG
+  ══════════════════════════════════ -->
+  <section class="blog" id="blog">
+    <div class="wrap">
+      <div class="blog-header reveal">
+        <h2>My Latest Blogs</h2>
+      </div>
+
+      <div class="blog-list">
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Feb 23, 2026</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>The Small Rituals That Helped Me Reconnect with My Body</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Oct 30, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>Case Study 1: Calm — Making Mindfulness Resonate with Gen Z</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Oct 8, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>How I Write in the Age of AI: My Process, Prompts, and Perspective</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Sep 12, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>My Favorite Herbal Tea Blends for Focus + Calm</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Sep 11, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>Rest as Resistance — How I Stopped Glorifying Burnout</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Jun 19, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>Movement as Medicine: Reclaiming My Body After Survival Mode</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Jun 10, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>I'm Not Waiting Anymore</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+        <a href="#" class="blog-item reveal">
+          <div class="blog-item-meta">
+            <time>Jun 2, 2025</time>
+            <span class="sep">—</span>
+            <span>by Lina</span>
+          </div>
+          <h3>Things I Wish I Knew About Nourishment When I Was Struggling</h3>
+          <span class="blog-item-arrow">Read more →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       NEWSLETTER
+  ══════════════════════════════════ -->
+  <section class="newsletter">
+    <div class="wrap--narrow reveal">
+      <h2>Notes from my heart to yours.</h2>
+      <p>For the days you need a quiet reminder that you're not alone.</p>
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="Type your email…" aria-label="Email address" required />
+        <button type="submit">Send me the soft stuff 🫶🏼</button>
+      </form>
+      <p class="newsletter-sub">No spam. Just warmth, whenever I have something worth sharing.</p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <a href="/" class="logo">Wellness.dev</a>
+          <p>Copywriting for health and wellness.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/wellnessdev.studio/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://github.com/Viridi-lang" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Copywriting Services</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Topics</h4>
+          <ul>
+            <li><a href="#">Nervous System</a></li>
+            <li><a href="#">Food & Body</a></li>
+            <li><a href="#">Plant Medicine</a></li>
+            <li><a href="#">Mindful Living</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Wellness.dev · Copywriting for health and wellness.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════ -->
+  <script>
+    // ── Sticky header shadow
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ── Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Newsletter
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'You\'re in 🌿';
+      btn.style.background = 'var(--bark)';
+      e.target.querySelector('input').value = '';
+    }
+  </script>
+</body>
+</html>
